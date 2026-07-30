@@ -1,79 +1,76 @@
-// ==============================
+// ========================================
 // THE GLOBAL BRIEF v3
-// Main App
-// ==============================
+// Data Loader
+// ========================================
 
-const demoData = {
+async function loadDashboard() {
 
-    threat: 78,
+    try {
 
-    countries: 18,
+        const response = await fetch("data/data.json");
 
-    articles: 56,
+        const data = await response.json();
 
-    brief:
-        "Global tensions remain elevated. The Indo-Pacific and Eastern Europe continue to dominate today's geopolitical landscape. Defense procurement, maritime security and AI competition are the primary strategic drivers.",
+        // Dashboard
 
-    news: [
+        document.getElementById("threatLevel").textContent =
+            data.dashboard.threat;
 
-        {
-            source: "Reuters",
-            title: "China increases naval patrols near Taiwan Strait."
-        },
+        document.getElementById("brief").textContent =
+            data.briefing.summary;
 
-        {
-            source: "Defense News",
-            title: "NATO discusses new air-defense procurement."
-        },
+        // News
 
-        {
-            source: "BBC",
-            title: "European leaders meet over energy security."
-        },
+        const container =
+            document.getElementById("news");
 
-        {
-            source: "AP",
-            title: "Oil markets react to Middle East developments."
-        }
+        container.innerHTML = "";
 
-    ]
+        data.news.forEach(article => {
 
-};
+            const card = document.createElement("div");
 
-// Threat
+            card.className = "news-card";
 
-document.getElementById("threatLevel").textContent = demoData.threat;
+            card.innerHTML = `
 
-// Brief
+                <h3>${article.title}</h3>
 
-document.getElementById("brief").textContent = demoData.brief;
+                <br>
 
-// News
+                <strong>${article.source}</strong>
 
-const newsContainer = document.getElementById("news");
+                <br><br>
 
-newsContainer.innerHTML = "";
+                Category :
+                ${article.category}
 
-demoData.news.forEach(item => {
+                <br>
 
-    const div = document.createElement("div");
+                Country :
+                ${article.country}
 
-    div.style.padding = "16px";
+                <br>
 
-    div.style.borderRadius = "10px";
+                Risk :
+                ${article.risk}
 
-    div.style.background = "#111827";
+            `;
 
-    div.style.marginBottom = "12px";
+            container.appendChild(card);
 
-    div.innerHTML = `
-        <strong>${item.source}</strong>
-        <br><br>
-        ${item.title}
-    `;
+        });
 
-    newsContainer.appendChild(div);
+        console.log("Dashboard loaded.");
 
-});
+    }
 
-console.log("The Global Brief v3 Loaded.");
+    catch (error) {
+
+        console.error(error);
+
+    }
+
+}
+
+loadDashboard();
