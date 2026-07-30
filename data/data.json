@@ -1,0 +1,39 @@
+{
+  "updated_at": "2026-07-30T18:00:00+03:00",
+
+  "dashboard": {
+    "threat": 78,
+    "countries": 18,
+    "articles": 56,
+    "markets": "LIVE"
+  },
+
+  "briefing": {
+    "title": "AI Daily Brief",
+    "summary": "Global tensions remain elevated. The Indo-Pacific and Eastern Europe continue to dominate today's geopolitical landscape. Defense procurement, maritime security and AI competition remain the primary strategic drivers."
+  },
+
+  "news": [
+    {
+      "source": "Reuters",
+      "title": "China increases naval patrols near Taiwan Strait.",
+      "category": "Defense",
+      "country": "China",
+      "risk": "High"
+    },
+    {
+      "source": "Defense News",
+      "title": "NATO discusses new air-defense procurement.",
+      "category": "Defense",
+      "country": "NATO",
+      "risk": "Medium"
+    },
+    {
+      "source": "BBC",
+      "title": "European leaders meet over energy security.",
+      "category": "Economy",
+      "country": "EU",
+      "risk": "Low"
+    }
+  ]
+}
